@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Loja dos Contratos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" data-view-link="inicio" aria-label="Ir para o início">
+      <span class="brand-mark">LC</span>
+      <span>
+        <strong>A Loja dos Contratos</strong>
+        <small>Compra e Venda no Código Civil</small>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button class="nav-link active" type="button" data-view-link="inicio">Início</button>
+      <button class="nav-link" type="button" data-view-link="rpg">Loja/RPG</button>
+      <button class="nav-link" type="button" data-view-link="artigos">Código Explicado</button>
+      <button class="nav-link" type="button" data-view-link="questoes">Questões</button>
+      <button class="nav-link" type="button" data-view-link="flashcards">Flashcards</button>
+      <button class="nav-link" type="button" data-view-link="erros">Caderno de Erros</button>
+      <button class="nav-link" type="button" data-view-link="progresso">Progresso</button>
+      <button class="nav-link" type="button" data-view-link="adicionar">Adicionar Questão</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="view-inicio" aria-labelledby="inicio-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Simulador jurídico de estudo</p>
+          <h1 id="inicio-title">A Loja dos Contratos</h1>
+          <p class="subtitle">Domine Compra e Venda, dos arts. 481 ao 532 do Código Civil, por meio de casos, artigos explicados, questões, flashcards e revisão inteligente.</p>
+          <div class="hero-actions">
+            <button class="primary-action" type="button" data-view-link="rpg">Entrar na Loja</button>
+            <button class="secondary-action" type="button" data-view-link="artigos">Estudar os Artigos</button>
+            <button class="secondary-action" type="button" data-view-link="questoes">Modo Questões</button>
+          </div>
+        </div>
+        <div class="shop-illustration" aria-label="Ilustração de loja jurídica com livros, contratos e balcão" role="img">
+          <div class="awning"></div>
+          <div class="shelves">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="counter">
+            <div class="stamp">CASO<br>RESOLVIDO</div>
+            <div class="paper"></div>
+          </div>
+          <div class="scale">
+            <span></span>
+            <i></i>
+          </div>
+        </div>
+      </div>
+
+      <section class="dashboard-band" aria-label="Painel de progresso">
+        <div class="section-heading">
+          <p class="eyebrow">Painel de estudo</p>
+          <h2>Resumo do seu progresso</h2>
+        </div>
+        <div class="stat-grid" id="homeStats"></div>
+      </section>
+
+      <section class="quick-grid" aria-label="Atalhos principais">
+        <button class="feature-card" type="button" data-view-link="rpg">
+          <span class="feature-icon">RPG</span>
+          <strong>Loja/RPG</strong>
+          <small>Resolva casos práticos com clientes fictícios.</small>
+        </button>
+        <button class="feature-card" type="button" data-view-link="questoes">
+          <span class="feature-icon">OAB</span>
+          <strong>Questões</strong>
+          <small>Treine alternativas com comentários completos.</small>
+        </button>
+        <button class="feature-card" type="button" data-view-link="flashcards">
+          <span class="feature-icon">FC</span>
+          <strong>Flashcards</strong>
+          <small>Revise conceitos, prazos e pegadinhas.</small>
+        </button>
+        <button class="feature-card" type="button" data-view-link="erros">
+          <span class="feature-icon">REV</span>
+          <strong>Caderno de Erros</strong>
+          <small>Volte ao que ainda precisa de cuidado.</small>
+        </button>
+        <button class="feature-card" type="button" data-view-link="progresso">
+          <span class="feature-icon">XP</span>
+          <strong>Ver Progresso</strong>
+          <small>Acompanhe nível, conquistas e acertos.</small>
+        </button>
+      </section>
+    </section>
+
+    <section class="view" id="view-rpg" aria-labelledby="rpg-title">
+      <div class="page-head">
+        <p class="eyebrow">Loja/RPG</p>
+        <h1 id="rpg-title">Atendimentos da Loja dos Contratos</h1>
+        <p>Escolha um setor da loja, leia o caso e decida como orientar a cliente. Cada acerto desbloqueia artigo, XP e revisão.</p>
+      </div>
+      <div class="rpg-layout">
+        <aside class="filter-panel" aria-label="Setores da loja">
+          <h2>Setores</h2>
+          <div id="sectorFilters" class="button-list"></div>
+        </aside>
+        <div>
+          <div id="missionList" class="mission-grid"></div>
+          <div id="missionDetail" class="detail-panel empty-state">Selecione uma missão para começar o atendimento.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-artigos" aria-labelledby="artigos-title">
+      <div class="page-head">
+        <p class="eyebrow">Código Explicado</p>
+        <h1 id="artigos-title">Compra e Venda, arts. 481 a 532</h1>
+        <p>Use o mapa para navegar pelos artigos. Cada card tem explicação simples, exemplo, pergunta rápida e marcações de estudo.</p>
+      </div>
+      <div class="article-layout">
+        <aside class="filter-panel" aria-label="Grupos temáticos">
+          <h2>Grupos</h2>
+          <div id="articleGroupFilters" class="button-list"></div>
+          <button class="secondary-action full" type="button" id="showArticleMap">Ver mapa dos artigos</button>
+        </aside>
+        <div>
+          <div id="articleMap" class="article-map"></div>
+          <div id="articleDetail" class="detail-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-questoes" aria-labelledby="questoes-title">
+      <div class="page-head">
+        <p class="eyebrow">Modo Questões</p>
+        <h1 id="questoes-title">Treino estilo prova</h1>
+        <p>Filtre por tema e dificuldade, responda e revise a explicação imediatamente.</p>
+      </div>
+      <div class="tool-row">
+        <label>
+          Tema
+          <select id="questionThemeFilter"></select>
+        </label>
+        <label>
+          Dificuldade
+          <select id="questionDifficultyFilter">
+            <option value="todos">Todas</option>
+            <option value="facil">Fácil</option>
+            <option value="medio">Médio</option>
+            <option value="dificil">Difícil</option>
+            <option value="prova">Modo prova</option>
+          </select>
+        </label>
+        <button class="secondary-action" type="button" id="shuffleQuestions">Misturar</button>
+      </div>
+      <div id="questionList" class="question-list"></div>
+    </section>
+
+    <section class="view" id="view-flashcards" aria-labelledby="flashcards-title">
+      <div class="page-head">
+        <p class="eyebrow">Flashcards</p>
+        <h1 id="flashcards-title">Revisão ativa</h1>
+        <p>Vire o cartão, avalie sua lembrança e deixe o sistema mandar as dúvidas para revisão.</p>
+      </div>
+      <div class="tool-row">
+        <label>
+          Categoria
+          <select id="flashcardFilter"></select>
+        </label>
+        <button class="secondary-action" type="button" id="nextFlashcard">Próximo cartão</button>
+      </div>
+      <div id="flashcardStage" class="flashcard-stage"></div>
+    </section>
+
+    <section class="view" id="view-erros" aria-labelledby="erros-title">
+      <div class="page-head">
+        <p class="eyebrow">Caderno de Erros</p>
+        <h1 id="erros-title">Revisão do que merece voltar</h1>
+        <p>Questões, missões, flashcards e artigos difíceis aparecem aqui para uma revisão direcionada.</p>
+      </div>
+      <div class="tool-row">
+        <button class="primary-action" type="button" id="reviewWeakPoints">Revisar só o que eu erro</button>
+        <button class="secondary-action" type="button" id="clearResolved">Ocultar resolvidos</button>
+      </div>
+      <div id="weakPoints" class="weak-points"></div>
+      <div id="errorList" class="error-list"></div>
+    </section>
+
+    <section class="view" id="view-progresso" aria-labelledby="progresso-title">
+      <div class="page-head">
+        <p class="eyebrow">Meu Progresso</p>
+        <h1 id="progresso-title">Sua evolução na loja</h1>
+        <p>Acompanhe artigos dominados, taxa de acerto, XP, nível e conquistas.</p>
+      </div>
+      <div id="progressStats" class="stat-grid"></div>
+      <div class="progress-columns">
+        <section class="detail-panel">
+          <h2>Temas mais fortes</h2>
+          <div id="strongThemes"></div>
+        </section>
+        <section class="detail-panel">
+          <h2>Temas mais fracos</h2>
+          <div id="weakThemes"></div>
+        </section>
+      </div>
+      <section class="detail-panel">
+        <h2>Conquistas</h2>
+        <div id="achievementList" class="achievement-list"></div>
+      </section>
+      <button class="danger-action" type="button" id="resetProgress">Limpar progresso</button>
+    </section>
+
+    <section class="view" id="view-adicionar" aria-labelledby="adicionar-title">
+      <div class="page-head">
+        <p class="eyebrow">Adicionar Questão</p>
+        <h1 id="adicionar-title">Monte seu próprio banco de treino</h1>
+        <p>As questões salvas ficam no navegador e aparecem no Modo Questões.</p>
+      </div>
+      <form id="addQuestionForm" class="question-form">
+        <label>Enunciado<textarea name="enunciado" required rows="4"></textarea></label>
+        <div class="form-grid">
+          <label>Alternativa A<input name="altA" required /></label>
+          <label>Alternativa B<input name="altB" required /></label>
+          <label>Alternativa C<input name="altC" required /></label>
+          <label>Alternativa D<input name="altD" required /></label>
+          <label>Alternativa E<input name="altE" required /></label>
+          <label>Resposta correta
+            <select name="correta" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
+          </label>
+          <label>Artigo relacionado<input name="artigo" placeholder="Ex.: 482" required /></label>
+          <label>Tema<input name="tema" required /></label>
+          <label>Dificuldade
+            <select name="dificuldade" required>
+              <option value="facil">Fácil</option>
+              <option value="medio">Médio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </label>
+        </div>
+        <label>Comentário<textarea name="comentario" required rows="4"></textarea></label>
+        <button class="primary-action" type="submit">Salvar questão</button>
+      </form>
+      <section class="detail-panel">
+        <h2>Questões adicionadas</h2>
+        <div id="manualQuestionList"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
